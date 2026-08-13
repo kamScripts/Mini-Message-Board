@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head.ejs') %>
+<body>
+<%- include('./partials/header.ejs') %>
+<main>
+    <h2>Messages</h2>
+    <% for (message of messages) { %>
+        <article class="user-message">
+            <h3><%= message.text %></h3>
+            <p class="author"><%= message.user %></p>
+            <p class="date-added"><%= message.added %></p>
+        </article>
+    <% } %>
+</main>
+<%- include('./partials/footer.ejs') %>
+</body>
+</html>
