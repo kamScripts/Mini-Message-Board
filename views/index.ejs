@@ -10,9 +10,58 @@
             <h3><%= message.text %></h3>
             <p class="author"><%= message.user %></p>
             <p class="date-added"><%= message.added %></p>
+            <button class="open-btn" data-msg="<%= messages.indexOf(message) %>">Open</button>
+            <button id="delete">Delete</button>
         </article>
     <% } %>
+        <!-- The Modal -->
+    <div id="myModal" class="modal">
+
+    <!-- Modal content -->
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="content"></div>
+        
+    </div>
+
+    </div>
 </main>
 <%- include('./partials/footer.ejs') %>
+<script>
+    const openBtns = document.querySelectorAll('.open-btn');
+    const delMsg = document.querySelector('#close');
+    const modal = document.querySelector('#myModal');
+    const close = document.querySelector('.close');
+    const content = document.querySelector('#content');
+    openBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const index = e.target.dataset.msg;
+        const endpoint = `/detail/${index}`;
+        fetch(endpoint, {
+            method: 'GET'
+        })
+        .then(response => response.json())
+        .then(data => {
+            content.innerHTML = "";
+            Object.keys(data).forEach(key => {
+                const val = data[key];
+                const el = document.createElement('p');
+                el.textContent = val;
+                content.appendChild(el);
+            });
+        })
+        .catch(err => console.log(err));
+        modal.style.display = 'block';
+    });
+});
+    close.addEventListener('click', () => modal.style.display='none');
+
+    window.onclick = function(event) {
+        if(event.target==modal){
+            modal.style.display = 'none';
+        }
+    }
+
+</script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head.ejs') %>
+<body>
+<%- include('./partials/header.ejs') %>
+<main>
+    <h2>Add new Message</h2>
+    <form method="POST" action="/new">
+        <label for="author">Author:</label>
+        <input type="text" name="author" id="author">
+        <label for="newMessage">Message</label>
+        <textarea name="newMessage" id="newMessage" cols="30" rows="10" placeholder="Type here..."></textarea>
+        <input type="submit" value="Submit">
+    </form>
+</main>
+<%- include('./partials/footer.ejs') %>
+</body>
+</html>
