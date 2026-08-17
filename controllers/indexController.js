@@ -1,4 +1,18 @@
-const userMessages = require('../models/message')
+
+const userMessages = require('../models/message');
+const { body, validationResult, matchedData } = require('express-validator');
+const validateUser = [
+    body('author')
+    .trim()
+    .isAlpha()
+    .notEmpty(),
+    body('newMessage')
+    .trim()
+    .notEmpty()
+    .escape()
+
+];
+
 
 
 const index_get = (req,res)=>{
@@ -14,15 +28,29 @@ const new_get = (req, res) => {
     })
 }
 
-const new_post = (req, res) => {
+const new_post =  /*{
     const author = req.body.author;
     const msg = req.body.newMessage;
     userMessages.push({text:msg,user: author, added: new Date()});
     res.redirect('/');
-}
+}*/
+    [
+        validateUser,
+        (req, res) => {
+            const errors = validationResult(req);
+            if(!errors.isEmpty()) {
+                return res.status(400).render('new',{
+                    title: 'New Message',
+                    errors: errors.array()
+                });
+            }
+            const { author, newMessage } = matchedData(req);
+            userMessages.push({text:newMessage,user: author, added: new Date()});
+            res.redirect('/');
+        }
+    ];
 const get_details = (req, res) => {
     const index = req.params.id;
-    console.log(index);
     const msg = userMessages[index];
     res.json(msg);
 }
