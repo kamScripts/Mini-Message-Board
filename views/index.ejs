@@ -7,8 +7,8 @@
     <h2>Messages</h2>
     <% for (message of messages) { %>
         <article class="user-message">
-            <h3><%= message.text %></h3>
-            <p class="author"><%= message.user %></p>
+            <h3><%= message.content %></h3>
+            <p class="author"><%= message.username %></p>
             <p class="date-added"><%= message.added %></p>
             <button class="open-btn" data-msg="<%= messages.indexOf(message) %>">Open</button>
             <button id="delete">Delete</button>

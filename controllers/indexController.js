@@ -1,5 +1,6 @@
 
 const userMessages = require('../models/message');
+const db = require("../db/queries");
 const { body, validationResult, matchedData } = require('express-validator');
 const validateUser = [
     body('author')
@@ -14,12 +15,11 @@ const validateUser = [
 ];
 
 
-
-const index_get = (req,res)=>{
+async function index_get(req,res) {
+    const msgs = await db.getAllmessages();
     res.render('index', {
-        messages:userMessages,
+        messages:msgs,
         title:'Message Board'
-        
     });
 }
 const new_get = (req, res) => {
