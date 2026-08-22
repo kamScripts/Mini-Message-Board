@@ -28,15 +28,10 @@ const new_get = (req, res) => {
     })
 }
 
-const new_post =  /*{
-    const author = req.body.author;
-    const msg = req.body.newMessage;
-    userMessages.push({text:msg,user: author, added: new Date()});
-    res.redirect('/');
-}*/
+const new_post =
     [
         validateUser,
-        (req, res) => {
+        async (req, res) => {
             const errors = validationResult(req);
             if(!errors.isEmpty()) {
                 return res.status(400).render('new',{
@@ -45,19 +40,25 @@ const new_post =  /*{
                 });
             }
             const { author, newMessage } = matchedData(req);
-            userMessages.push({text:newMessage,user: author, added: new Date()});
+            await db.insertMsg(author, newMessage);
             res.redirect('/');
         }
     ];
-const get_details = (req, res) => {
+const get_details = async (req, res) => {
     const index = req.params.id;
-    const msg = userMessages[index];
+    const msg = await db.getMsgDetails(index);
     res.json(msg);
+}
+
+const delete_message = (req,res) => {
+    const id = req.params.id;
+    db.deleteMsg(id).then(result => res.json({ redirect: '/'})).catch(err => console.log(err));
 }
 
 module.exports = {
     index_get,
     new_get,
     new_post,
-    get_details
+    get_details,
+    delete_message
 }
